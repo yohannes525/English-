@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>English Practice Quiz</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body {
+      margin: 0;
+      padding: 20px;
+      background: #f0f4f8;
+      color: #1e293b;
+      display: flex;
+      justify-content: center;
+    }
+    .container {
+      width: 100%;
+      max-width: 650px;
+      background: #ffffff;
+      padding: 25px;
+      border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    }
+    h1 {
+      text-align: center;
+      color: #0f172a;
+      margin-bottom: 6px;
+      font-size: 1.6rem;
+    }
+    p.subtitle {
+      text-align: center;
+      color: #64748b;
+      margin-top: 0;
+      margin-bottom: 24px;
+      font-size: 0.95rem;
+    }
+    .question-box {
+      margin-bottom: 22px;
+      padding: 16px;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      background: #f8fafc;
+    }
+    .question-title {
+      font-weight: 600;
+      margin-bottom: 12px;
+      font-size: 1rem;
+    }
+    .option {
+      display: block;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .option:hover { background: #eff6ff; border-color: #3b82f6; }
+    .option input { margin-right: 10px; }
+    .correct { background: #dcfce7 !important; border-color: #22c55e !important; color: #166534; font-weight: 600; }
+    .wrong { background: #fee2e2 !important; border-color: #ef4444 !important; color: #991b1b; }
+    .explanation {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      color: #334155;
+      display: none;
+    }
+    button {
+      width: 100%;
+      padding: 14px;
+      background: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    button:hover { background: #1d4ed8; }
+    #result {
+      margin-top: 20px;
+      padding: 16px;
+      border-radius: 10px;
+      text-align: center;
+      font-size: 1.2rem;
+      font-weight: 700;
+      display: none;
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>English Practice Quiz</h1>
+    <p class="subtitle">Test your English grammar & vocabulary skills!</p>
+    <div id="quiz"></div>
+    <button onclick="submitQuiz()">Submit Answers</button>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        q: "1. If she _____ harder, she would have passed the exam.",
+        options: ["studied", "had studied", "studies", "has studied"],
+        answer: 1,
+        exp: "Third conditional uses 'if + past perfect (had studied)' for unreal past situations."
+      },
+      {
+        q: "2. Neither the teacher nor the students _____ present in the hall yesterday.",
+        options: ["was", "is", "were", "are"],
+        answer: 2,
+        exp: "With 'neither...nor', the verb agrees with the closer subject ('students' - plural), and 'yesterday' indicates past tense."
+      },
+      {
+        q: "3. Choose the word closest in meaning to 'ABUNDANT':",
+        options: ["Scarce", "Plentiful", "Tiny", "Difficult"],
+        answer: 1,
+        exp: "'Abundant' means existing in large quantities; plentiful."
+      },
+      {
+        q: "4. By the time we arrived at the station, the train _____.",
+        options: ["already left", "has already left", "had already left", "will leave"],
+        answer: 2,
+        exp: "Past perfect ('had already left') is used for an action completed before another past action."
+      },
+      {
+        q: "5. She is looking forward _____ her family during the semester break.",
+        options: ["to see", "seeing", "to seeing", "see"],
+        answer: 2,
+        exp: "The phrase 'look forward to' is always followed by a gerund (-ing form)."
+      },
+      {
+        q: "6. Which sentence is grammatically correct?",
+        options: [
+          "He suggested me to go home early.",
+          "He suggested that I go home early.",
+          "He suggested to me going home early.",
+          "He suggested me going home early."
+        ],
+        answer: 1,
+        exp: "'Suggest' is followed by 'that + subject + base verb' or directly by a gerund."
+      },
+      {
+        q: "7. Choose the correct passive form: 'They are building a new library on campus.'",
+        options: [
+          "A new library is built on campus.",
+          "A new library was being built on campus.",
+          "A new library is being built on campus.",
+          "A new library has been built on campus."
+        ],
+        answer: 2,
+        exp: "Present continuous active ('are building') changes to 'is/are being + past participle' in passive."
+      },
+      {
+        q: "8. What is the opposite (antonym) of 'TRANSPARENT'?",
+        options: ["Clear", "Opaque", "Fragile", "Visible"],
+        answer: 1,
+        exp: "'Opaque' means not able to be seen through, the opposite of transparent."
+      },
+      {
+        q: "9. Hardly _____ the room when the phone started ringing.",
+        options: ["he had entered", "had he entered", "he entered", "did he entered"],
+        answer: 1,
+        exp: "Negative adverbs like 'Hardly' at the beginning of a sentence require subject-auxiliary inversion ('had he entered')."
+      },
+      {
+        q: "10. You must hand _____ your assignment before Friday afternoon.",
+        options: ["out", "over", "in", "up"],
+        answer: 2,
+        exp: "'Hand in' is a phrasal verb meaning to submit work or an assignment."
+      }
+    ];
+
+    const quizContainer = document.getElementById("quiz");
+
+    questions.forEach((item, qIndex) => {
+      const box = document.createElement("div");
+      box.className = "question-box";
+      box.id = `qbox-${qIndex}`;
+
+      let html = `<div class="question-title">${item.q}</div>`;
+      item.options.forEach((opt, oIndex) => {
+        html += `
+          <label class="option" id="opt-${qIndex}-${oIndex}">
+            <input type="radio" name="q${qIndex}" value="${oIndex}"> ${opt}
+          </label>
+        `;
+      });
+      html += `<div class="explanation" id="exp-${qIndex}"><strong>Explanation:</strong> ${item.exp}</div>`;
+      box.innerHTML = html;
+      quizContainer.appendChild(box);
+    });
+
+    function submitQuiz() {
+      let score = 0;
+      questions.forEach((item, qIndex) => {
+        const selected = document.querySelector(`input[name="q${qIndex}"]:checked`);
+        const expDiv = document.getElementById(`exp-${qIndex}`);
+        expDiv.style.display = "block";
+
+        item.options.forEach((_, oIndex) => {
+          const label = document.getElementById(`opt-${qIndex}-${oIndex}`);
+          label.classList.remove("correct", "wrong");
+          if (oIndex === item.answer) {
+            label.classList.add("correct");
+          }
+        });
+
+        if (selected) {
+          const val = parseInt(selected.value);
+          if (val === item.answer) {
+            score++;
+          } else {
+            document.getElementById(`opt-${qIndex}-${val}`).classList.add("wrong");
+          }
+        }
+      });
+
+      const resultDiv = document.getElementById("result");
+      resultDiv.style.display = "block";
+      resultDiv.innerHTML = `Your Score: ${score} / ${questions.length} (${Math.round((score / questions.length) * 100)}%)`;
+      resultDiv.scrollIntoView({ behavior: "smooth" });
+    }
+  </script>
+</body>
+</html>
